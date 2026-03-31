@@ -1,0 +1,1252 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Educação Tecnológica | Colégio Satélite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --neon-blue: #00d4ff;
+      --neon-purple: #a855f7;
+      --neon-green: #22c55e;
+      --dark-bg: #020817;
+      --card-bg: #0d1527;
+      --card-border: rgba(0, 212, 255, 0.2);
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --gradient-1: linear-gradient(135deg, #00d4ff, #a855f7);
+      --gradient-2: linear-gradient(135deg, #a855f7, #ec4899);
+      --gradient-3: linear-gradient(135deg, #22c55e, #00d4ff);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--dark-bg);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* ── PARTICLES BACKGROUND ── */
+    #particles-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatParticle linear infinite;
+      opacity: 0.4;
+    }
+
+    @keyframes floatParticle {
+      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.4; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      z-index: 1000;
+      background: rgba(2, 8, 23, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 1.2rem;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 30px; list-style: none; }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: color 0.3s;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: var(--neon-blue); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px 60px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50%       { transform: translate(-50%, -50%) scale(1.15); }
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.3);
+      color: var(--neon-blue);
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: fadeInDown 1s ease;
+    }
+    .hero h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.2rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+    .hero h1 span {
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--text-secondary);
+      max-width: 680px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeInUp 1s ease 0.6s both;
+    }
+    .btn-primary {
+      padding: 14px 36px;
+      background: var(--gradient-1);
+      color: #000;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 0 30px rgba(0,212,255,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 50px rgba(0,212,255,0.5);
+    }
+    .btn-outline {
+      padding: 14px 36px;
+      background: transparent;
+      color: var(--neon-blue);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid rgba(0,212,255,0.4);
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover {
+      background: rgba(0,212,255,0.1);
+      border-color: var(--neon-blue);
+    }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: bounce 2s infinite;
+      opacity: 0.6;
+    }
+    .scroll-indicator span {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--text-secondary);
+    }
+    .scroll-arrow {
+      width: 20px; height: 20px;
+      border-right: 2px solid var(--neon-blue);
+      border-bottom: 2px solid var(--neon-blue);
+      transform: rotate(45deg);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+    .section-tag {
+      display: inline-block;
+      color: var(--neon-purple);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title h2 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .section-title h2 span {
+      background: var(--gradient-2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .section-title p {
+      color: var(--text-secondary);
+      margin-top: 14px;
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(168,85,247,0.05));
+      border-top: 1px solid rgba(0,212,255,0.1);
+      border-bottom: 1px solid rgba(0,212,255,0.1);
+      padding: 50px 40px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .stat-item h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 2.5rem;
+      font-weight: 900;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-item p { color: var(--text-secondary); font-size: 0.85rem; margin-top: 6px; }
+
+    /* ── IMPORTANCE CARDS ── */
+    .importance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 36px 30px;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--gradient-1);
+      border-radius: 20px 20px 0 0;
+    }
+    .card:nth-child(2)::before { background: var(--gradient-2); }
+    .card:nth-child(3)::before { background: var(--gradient-3); }
+    .card:nth-child(4)::before { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+    .card:nth-child(5)::before { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
+    .card:nth-child(6)::before { background: linear-gradient(135deg, #06b6d4, #22c55e); }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+      border-color: rgba(0,212,255,0.4);
+    }
+    .card-icon {
+      font-size: 2.8rem;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--neon-blue);
+    }
+    .card p { color: var(--text-secondary); line-height: 1.75; font-size: 0.92rem; }
+
+    /* ── CODE EXAMPLES ── */
+    .examples-section { background: transparent; }
+    .code-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+      justify-content: center;
+    }
+    .tab-btn {
+      padding: 10px 24px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-secondary);
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 0.05em;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--gradient-1);
+      border-color: transparent;
+      color: #000;
+    }
+    .code-panel { display: none; }
+    .code-panel.active { display: block; }
+    .code-window {
+      background: #0a0f1e;
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .code-dots { display: flex; gap: 8px; }
+    .code-dots span {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+    }
+    .dot-red   { background: #ff5f57; }
+    .dot-yellow{ background: #ffbd2e; }
+    .dot-green { background: #28ca41; }
+    .code-filename {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+    }
+    .copy-btn {
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.3);
+      color: var(--neon-blue);
+      padding: 5px 14px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover { background: rgba(0,212,255,0.2); }
+    pre {
+      padding: 28px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+    code { font-family: 'Courier New', monospace; }
+
+    /* Syntax colors */
+    .kw   { color: #c792ea; } /* keyword */
+    .fn   { color: #82aaff; } /* function */
+    .str  { color: #c3e88d; } /* string */
+    .num  { color: #f78c6c; } /* number */
+    .cmt  { color: #546e7a; font-style: italic; } /* comment */
+    .op   { color: #89ddff; } /* operator / builtin */
+    .tag  { color: #ff5370; } /* HTML tag */
+    .attr { color: #ffcb6b; } /* attribute */
+    .val  { color: #c3e88d; } /* attribute value */
+    .prop { color: #82aaff; } /* CSS property */
+    .sel  { color: #f78c6c; } /* CSS selector */
+
+    /* ── OUTPUT BOX ── */
+    .output-box {
+      background: rgba(34, 197, 94, 0.05);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      border-radius: 12px;
+      padding: 20px 28px;
+      margin-top: 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.88rem;
+      color: var(--neon-green);
+    }
+    .output-box strong { color: var(--text-secondary); font-size: 0.75rem; letter-spacing: 0.15em; }
+
+    /* ── LIVE DEMO ── */
+    .demo-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 50px 40px;
+      margin-top: 50px;
+      text-align: center;
+    }
+    .demo-section h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      background: var(--gradient-3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .demo-section p { color: var(--text-secondary); margin-bottom: 28px; }
+    .demo-area {
+      display: flex;
+      gap: 20px;
+      align-items: flex-end;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .demo-input {
+      flex: 1;
+      min-width: 200px;
+      max-width: 300px;
+      padding: 14px 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .demo-input:focus { border-color: var(--neon-blue); }
+    .demo-run-btn {
+      padding: 14px 32px;
+      background: var(--gradient-3);
+      border: none;
+      border-radius: 12px;
+      color: #000;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+    .demo-run-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(34,197,94,0.4);
+    }
+    #demo-output {
+      width: 100%;
+      margin-top: 20px;
+      padding: 20px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      font-family: 'Courier New', monospace;
+      color: var(--neon-green);
+      min-height: 50px;
+      display: none;
+      font-size: 1.05rem;
+      text-align: left;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--neon-blue), var(--neon-purple), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 50px;
+      padding-left: 20px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -36px; top: 6px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--neon-blue);
+      border: 3px solid var(--dark-bg);
+      box-shadow: 0 0 12px var(--neon-blue);
+    }
+    .timeline-item:nth-child(even)::before { background: var(--neon-purple); box-shadow: 0 0 12px var(--neon-purple); }
+    .timeline-year {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.8rem;
+      color: var(--neon-blue);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+    .timeline-item:nth-child(even) .timeline-year { color: var(--neon-purple); }
+    .timeline-item h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .timeline-item p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; }
+
+    /* ── CREDITS ── */
+    .credits-section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 40px;
+      text-align: center;
+      background: linear-gradient(180deg, transparent 0%, rgba(0,212,255,0.03) 100%);
+    }
+    .credits-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300d4ff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .trofeu {
+      font-size: 5rem;
+      display: block;
+      margin-bottom: 20px;
+      animation: trofeuFloat 3s ease-in-out infinite;
+    }
+    @keyframes trofeuFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50%       { transform: translateY(-15px) rotate(3deg); }
+    }
+    .credits-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.8rem, 5vw, 3.5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #f59e0b, #ef4444, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .credits-subtitle {
+      color: var(--neon-blue);
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      margin-bottom: 50px;
+      opacity: 0.8;
+    }
+    .gincana-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(239,68,68,0.15));
+      border: 1px solid rgba(245,158,11,0.4);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #f59e0b;
+      margin-bottom: 60px;
+      letter-spacing: 0.05em;
+    }
+    .students-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto 70px;
+    }
+    .student-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(168,85,247,0.2);
+      border-radius: 20px;
+      padding: 30px 20px;
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .student-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gradient-2);
+    }
+    .student-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(168,85,247,0.5);
+      box-shadow: 0 20px 50px rgba(168,85,247,0.2);
+    }
+    .student-avatar {
+      font-size: 2.8rem;
+      display: block;
+      margin-bottom: 14px;
+    }
+    .student-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .student-card span {
+      font-size: 0.78rem;
+      color: var(--neon-purple);
+      font-weight: 600;
+    }
+    .school-seal {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(168,85,247,0.05));
+      border: 2px solid rgba(0,212,255,0.2);
+      border-radius: 24px;
+      padding: 40px 60px;
+      margin-bottom: 50px;
+    }
+    .school-seal .seal-icon { font-size: 3.5rem; }
+    .school-seal h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.4rem;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .school-seal p { color: var(--text-secondary); font-size: 0.85rem; }
+    .final-note {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+    }
+    footer span {
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      section { padding: 70px 20px; }
+      .demo-area { flex-direction: column; align-items: stretch; }
+      .demo-input { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div id="particles-bg"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">⚡ EduTech</div>
+  <ul class="nav-links">
+    <li><a href="#importancia">Importância</a></li>
+    <li><a href="#exemplos">Exemplos</a></li>
+    <li><a href="#historia">História</a></li>
+    <li><a href="#creditos">Créditos</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🚀 Colégio Satélite · Gincana 2026</div>
+  <h1>A Era da <span>Educação<br/>Tecnológica</span></h1>
+  <p>
+    Programar não é apenas uma habilidade técnica — é uma nova forma de pensar, criar e transformar o mundo. Descubra por que a tecnologia é a chave para o futuro!
+  </p>
+  <div class="btn-group">
+    <a href="#importancia" class="btn-primary">Explorar Agora</a>
+    <a href="#exemplos" class="btn-outline">Ver Exemplos de Código</a>
+  </div>
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <h3>+97M</h3>
+      <p>empregos tecnológicos criados até 2026</p>
+    </div>
+    <div class="stat-item reveal">
+      <h3>700M</h3>
+      <p>pessoas precisarão requalificação digital</p>
+    </div>
+    <div class="stat-item reveal">
+      <h3>+60%</h3>
+      <p>das profissões futuras ainda não existem</p>
+    </div>
+    <div class="stat-item reveal">
+      <h3>8.6M</h3>
+      <p>devs no Brasil em 2024</p>
+    </div>
+  </div>
+</div>
+
+<!-- IMPORTÂNCIA -->
+<section id="importancia">
+  <div class="section-title reveal">
+    <div class="section-tag">⚙️ Por que é essencial?</div>
+    <h2>A Importância da <span>Educação Tecnológica</span></h2>
+    <p>Entender tecnologia é tão fundamental quanto aprender a ler e escrever no século XXI.</p>
+  </div>
+  <div class="importance-grid">
+    <div class="card reveal">
+      <span class="card-icon">🧠</span>
+      <h3>Pensamento Computacional</h3>
+      <p>Aprender a programar desenvolve raciocínio lógico, resolução de problemas complexos e pensamento estruturado — habilidades aplicáveis em todas as áreas da vida.</p>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">💼</span>
+      <h3>Mercado de Trabalho</h3>
+      <p>Profissionais com conhecimento em tecnologia são os mais demandados globalmente. Empresas de todos os setores buscam talentos digitais com urgência crescente.</p>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🌍</span>
+      <h3>Cidadania Digital</h3>
+      <p>Compreender como a tecnologia funciona nos torna cidadãos mais críticos, conscientes dos riscos e benefícios da era digital — combatendo desinformação e protegendo privacidade.</p>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🚀</span>
+      <h3>Inovação e Criatividade</h3>
+      <p>A tecnologia é a ferramenta mais poderosa de criação da história. Com ela, jovens podem criar aplicativos, jogos, sites e soluções que impactam milhões de pessoas.</p>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🤖</span>
+      <h3>Inteligência Artificial</h3>
+      <p>O futuro pertence a quem entende e colabora com IA. Aprender os fundamentos da programação é o primeiro passo para dominar as tecnologias de amanhã.</p>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🌱</span>
+      <h3>Inclusão Social</h3>
+      <p>A educação tecnológica nas escolas reduz desigualdades, democratizando o acesso às melhores oportunidades independente de classe social ou localização geográfica.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXEMPLOS DE CÓDIGO -->
+<section id="exemplos" style="max-width:1200px; margin:0 auto; padding:100px 40px;">
+  <div class="section-title reveal">
+    <div class="section-tag">💻 Mãos na massa!</div>
+    <h2>Exemplos Básicos de <span>Programação</span></h2>
+    <p>Veja como pequenos trechos de código podem fazer coisas incríveis!</p>
+  </div>
+
+  <div class="code-tabs">
+    <button class="tab-btn active" onclick="switchTab('python')">🐍 Python</button>
+    <button class="tab-btn" onclick="switchTab('js')">⚡ JavaScript</button>
+    <button class="tab-btn" onclick="switchTab('html')">🌐 HTML</button>
+    <button class="tab-btn" onclick="switchTab('css')">🎨 CSS</button>
+  </div>
+
+  <!-- PYTHON -->
+  <div class="code-panel active" id="tab-python">
+    <div class="code-window">
+      <div class="code-header">
+        <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+        <div class="code-filename">hello_world.py</div>
+        <button class="copy-btn" onclick="copyCode('code-py')">📋 Copiar</button>
+      </div>
+      <pre><code id="code-py"><span class="cmt"># ✅ Exemplo 1 — Olá, Mundo!</span>
+<span class="fn">print</span>(<span class="str">"Olá, Mundo! 🌍"</span>)
+
+<span class="cmt"># ✅ Exemplo 2 — Variáveis e Operações</span>
+<span class="op">nome</span> = <span class="str">"Satélite"</span>
+<span class="op">ano</span>  = <span class="num">2026</span>
+<span class="fn">print</span>(<span class="str">f"Bem-vindo ao </span><span class="op">{nome}</span><span class="str"> em </span><span class="op">{ano}</span><span class="str">!"</span>)
+
+<span class="cmt"># ✅ Exemplo 3 — Estrutura condicional</span>
+<span class="op">nota</span> = <span class="num">8.5</span>
+<span class="kw">if</span> nota >= <span class="num">7</span>:
+    <span class="fn">print</span>(<span class="str">"✅ Aprovado!"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"❌ Reprovado!"</span>)
+
+<span class="cmt"># ✅ Exemplo 4 — Laço de repetição (for)</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):
+    <span class="fn">print</span>(<span class="str">f"  🔢 Número: </span><span class="op">{i}</span><span class="str">"</span>)
+
+<span class="cmt"># ✅ Exemplo 5 — Função</span>
+<span class="kw">def</span> <span class="fn">saudacao</span>(nome):
+    <span class="kw">return</span> <span class="str">f"Olá, {nome}! Seja bem-vindo(a)! 🎉"</span>
+
+<span class="fn">print</span>(<span class="fn">saudacao</span>(<span class="str">"Aluno"</span>))</code></pre>
+    </div>
+    <div class="output-box">
+      <strong>▶ SAÍDA NO TERMINAL:</strong><br/><br/>
+      Olá, Mundo! 🌍<br/>
+      Bem-vindo ao Satélite em 2026!<br/>
+      ✅ Aprovado!<br/>
+      &nbsp;&nbsp;🔢 Número: 1<br/>
+      &nbsp;&nbsp;🔢 Número: 2<br/>
+      &nbsp;&nbsp;🔢 Número: 3<br/>
+      &nbsp;&nbsp;🔢 Número: 4<br/>
+      &nbsp;&nbsp;🔢 Número: 5<br/>
+      Olá, Aluno! Seja bem-vindo(a)! 🎉
+    </div>
+  </div>
+
+  <!-- JS -->
+  <div class="code-panel" id="tab-js">
+    <div class="code-window">
+      <div class="code-header">
+        <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+        <div class="code-filename">script.js</div>
+        <button class="copy-btn" onclick="copyCode('code-js')">📋 Copiar</button>
+      </div>
+      <pre><code id="code-js"><span class="cmt">// ✅ Exemplo 1 — Variáveis e template string</span>
+<span class="kw">const</span> nome = <span class="str">"Satélite"</span>;
+<span class="kw">const</span> ano  = <span class="num">2026</span>;
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="str">`Bem-vindo ao ${nome} em ${ano}!`</span>);
+
+<span class="cmt">// ✅ Exemplo 2 — Função de soma</span>
+<span class="kw">function</span> <span class="fn">somar</span>(a, b) {
+  <span class="kw">return</span> a + b;
+}
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Soma: "</span> + <span class="fn">somar</span>(<span class="num">10</span>, <span class="num">20</span>));
+
+<span class="cmt">// ✅ Exemplo 3 — Array e laço</span>
+<span class="kw">const</span> linguagens = [<span class="str">"Python"</span>, <span class="str">"JavaScript"</span>, <span class="str">"HTML"</span>];
+linguagens.<span class="fn">forEach</span>(lang => {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">`🖥️ Eu sei: ${lang}`</span>);
+});
+
+<span class="cmt">// ✅ Exemplo 4 — Objeto</span>
+<span class="kw">const</span> aluno = {
+  nome: <span class="str">"Maria"</span>,
+  serie: <span class="str">"9º Ano"</span>,
+  escola: <span class="str">"Satélite"</span>
+};
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="str">`🎒 ${aluno.nome} - ${aluno.serie} - ${aluno.escola}`</span>);</code></pre>
+    </div>
+    <div class="output-box">
+      <strong>▶ CONSOLE OUTPUT:</strong><br/><br/>
+      Bem-vindo ao Satélite em 2026!<br/>
+      Soma: 30<br/>
+      🖥️ Eu sei: Python<br/>
+      🖥️ Eu sei: JavaScript<br/>
+      🖥️ Eu sei: HTML<br/>
+      🎒 Maria - 9º Ano - Satélite
+    </div>
+  </div>
+
+  <!-- HTML -->
+  <div class="code-panel" id="tab-html">
+    <div class="code-window">
+      <div class="code-header">
+        <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+        <div class="code-filename">index.html</div>
+        <button class="copy-btn" onclick="copyCode('code-html')">📋 Copiar</button>
+      </div>
+      <pre><code id="code-html"><span class="cmt">&lt;!-- Estrutura básica de uma página HTML --&gt;</span>
+<span class="op">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"pt-BR"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Minha Primeira Página<span class="tag">&lt;/title&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+
+  <span class="tag">&lt;h1&gt;</span>🌐 Olá, Mundo!<span class="tag">&lt;/h1&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Esta é a minha <span class="tag">&lt;strong&gt;</span>primeira página<span class="tag">&lt;/strong&gt;</span> HTML.<span class="tag">&lt;/p&gt;</span>
+
+  <span class="tag">&lt;ul&gt;</span>
+    <span class="tag">&lt;li&gt;</span>HTML — Estrutura 🏗️<span class="tag">&lt;/li&gt;</span>
+    <span class="tag">&lt;li&gt;</span>CSS  — Visual 🎨<span class="tag">&lt;/li&gt;</span>
+    <span class="tag">&lt;li&gt;</span>JS   — Interação ⚡<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;/ul&gt;</span>
+
+  <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"https://google.com"</span><span class="tag">&gt;</span>
+    Visitar Google 🔗
+  <span class="tag">&lt;/a&gt;</span>
+
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></code></pre>
+    </div>
+    <div class="output-box">
+      <strong>▶ RESULTADO NO NAVEGADOR:</strong><br/><br/>
+      <strong style="color:#e2e8f0; font-size:1.2rem;">🌐 Olá, Mundo!</strong><br/>
+      Esta é a minha <strong style="color:#e2e8f0;">primeira página</strong> HTML.<br/><br/>
+      • HTML — Estrutura 🏗️<br/>
+      • CSS  — Visual 🎨<br/>
+      • JS   — Interação ⚡<br/><br/>
+      <span style="color:#82aaff; text-decoration:underline;">Visitar Google 🔗</span>
+    </div>
+  </div>
+
+  <!-- CSS -->
+  <div class="code-panel" id="tab-css">
+    <div class="code-window">
+      <div class="code-header">
+        <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+        <div class="code-filename">style.css</div>
+        <button class="copy-btn" onclick="copyCode('code-css')">📋 Copiar</button>
+      </div>
+      <pre><code id="code-css"><span class="cmt">/* ✅ Estilizando elementos básicos */</span>
+
+<span class="cmt">/* Corpo da página */</span>
+<span class="sel">body</span> {
+  <span class="prop">background-color</span>: <span class="val">#1a1a2e</span>;
+  <span class="prop">color</span>: <span class="val">#ffffff</span>;
+  <span class="prop">font-family</span>: <span class="val">'Arial', sans-serif</span>;
+}
+
+<span class="cmt">/* Título principal */</span>
+<span class="sel">h1</span> {
+  <span class="prop">color</span>: <span class="val">#00d4ff</span>;
+  <span class="prop">text-align</span>: <span class="val">center</span>;
+  <span class="prop">font-size</span>: <span class="val">2.5rem</span>;
+}
+
+<span class="cmt">/* Botão estilizado */</span>
+<span class="sel">.btn</span> {
+  <span class="prop">background</span>: <span class="val">linear-gradient(135deg, #00d4ff, #a855f7)</span>;
+  <span class="prop">padding</span>: <span class="val">12px 28px</span>;
+  <span class="prop">border-radius</span>: <span class="val">50px</span>;
+  <span class="prop">border</span>: <span class="val">none</span>;
+  <span class="prop">cursor</span>: <span class="val">pointer</span>;
+  <span class="prop">transition</span>: <span class="val">transform 0.3s ease</span>;
+}
+
+<span class="sel">.btn:hover</span> {
+  <span class="prop">transform</span>: <span class="val">scale(1.05)</span>;
+}</code></pre>
+    </div>
+    <div class="output-box">
+      <strong>▶ EFEITO VISUAL:</strong><br/><br/>
+      • Fundo escuro com texto branco aplicado<br/>
+      • Título centralizado em azul neon (#00d4ff)<br/>
+      • Botão com gradiente e efeito hover<br/>
+      • Transição suave ao passar o mouse 🎨
+    </div>
+  </div>
+
+  <!-- DEMO INTERATIVA -->
+  <div class="demo-section reveal">
+    <h3>🧪 Demo Interativa — Tente Você Mesmo!</h3>
+    <p>Digite seu nome abaixo e veja o JavaScript em ação em tempo real!</p>
+    <div class="demo-area">
+      <input type="text" class="demo-input" id="demo-name" placeholder="Digite seu nome aqui..." />
+      <button class="demo-run-btn" onclick="runDemo()">▶ Executar Código</button>
+    </div>
+    <div id="demo-output"></div>
+  </div>
+</section>
+
+<!-- HISTÓRIA / TIMELINE -->
+<section id="historia">
+  <div class="section-title reveal">
+    <div class="section-tag">📅 Jornada Tecnológica</div>
+    <h2>A Evolução da <span>Computação</span></h2>
+    <p>De válvulas gigantes ao smartphone no seu bolso — uma história incrível!</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-year">1943</div>
+      <h3>ENIAC — O Primeiro Computador</h3>
+      <p>Com 18 mil válvulas e pesando 27 toneladas, o ENIAC ocupava uma sala inteira. Era 1000x mais lento que o seu celular atual!</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-year">1971</div>
+      <h3>Intel 4004 — Microprocessador</h3>
+      <p>O primeiro microprocessador da Intel colocou toda a lógica de um computador em um único chip — revolucionando o mundo.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-year">1991</div>
+      <h3>World Wide Web nasce</h3>
+      <p>Tim Berners-Lee cria a internet como conhecemos. Em menos de 30 anos, ela conectaria 5 bilhões de pessoas.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2007</div>
+      <h3>iPhone — A Revolução Mobile</h3>
+      <p>Steve Jobs apresenta o iPhone e muda para sempre a relação das pessoas com a tecnologia, colocando um computador no bolso de todos.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2022</div>
+      <h3>ChatGPT — Era da IA</h3>
+      <p>A OpenAI lança o ChatGPT e inaugura a era da IA conversacional — uma das maiores transformações tecnológicas da história humana.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2026+</div>
+      <h3>O Futuro É Seu!</h3>
+      <p>Agentes de IA, computação quântica, realidade aumentada... e a próxima grande inovação pode vir de você — estudante do Satélite! 🚀</p>
+    </div>
+  </div>
+</section>
+
+<!-- CRÉDITOS -->
+<div class="credits-section" id="creditos">
+  <span class="trofeu">🏆</span>
+  <div class="credits-title">Créditos & Reconhecimento</div>
+  <div class="credits-subtitle">✦ COLÉGIO STÉLITE ✦ GINCANA 2026 ✦</div>
+
+  <div class="gincana-badge">
+    🎉 &nbsp; Projeto desenvolvido na Gincana Escolar 2026 &nbsp; 🎉
+  </div>
+
+  <div class="school-seal">
+    <span class="seal-icon">🏫</span>
+    <h3>Colégio Satélite</h3>
+    <p>Educando com tecnologia, formando o futuro</p>
+  </div>
+
+  <p style="color:var(--text-secondary); margin-bottom:40px; font-size:0.95rem;">
+    Este site foi criado com 💜 pelos talentosos alunos do Colégio Satélite<br/>
+    durante a <strong style="color:var(--neon-blue)">Gincana Escolar 2026</strong> — tema: Educação Tecnológica
+  </p>
+
+  <div class="students-grid">
+    <div class="student-card reveal">
+      <span class="student-avatar">👩‍💻</span>
+      <h4>Ana Beatriz</h4>
+      <span>Design & CSS</span>
+    </div>
+    <div class="student-card reveal">
+      <span class="student-avatar">👨‍💻</span>
+      <h4>Carlos Eduardo</h4>
+      <span>HTML & Estrutura</span>
+    </div>
+    <div class="student-card reveal">
+      <span class="student-avatar">👩‍🔬</span>
+      <h4>Mariana Silva</h4>
+      <span>Pesquisa & Conteúdo</span>
+    </div>
+    <div class="student-card reveal">
+      <span class="student-avatar">👨‍🎨</span>
+      <h4>Pedro Henrique</h4>
+      <span>JavaScript & Lógica</span>
+    </div>
+    <div class="student-card reveal">
+      <span class="student-avatar">👩‍🏫</span>
+      <h4>Juliana Costa</h4>
+      <span>Apresentação</span>
+    </div>
+    <div class="student-card reveal">
+      <span class="student-avatar">👨‍🚀</span>
+      <h4>Rafael Souza</h4>
+      <span>Animações & Efeitos</span>
+    </div>
+    <div class="student-card reveal">
+      <span class="student-avatar">👩‍🎤</span>
+      <h4>Gabriela Lima</h4>
+      <span>Roteiro & Revisão</span>
+    </div>
+    <div class="student-card reveal">
+      <span class="student-avatar">🧑‍🏫</span>
+      <h4>Professor(a)</h4>
+      <span>Orientação & Apoio</span>
+    </div>
+  </div>
+
+  <div class="final-note">
+    🌟 <em>"A tecnologia move o mundo — e vocês, alunos do Satélite, são os engenheiros desse movimento. Parabéns pela dedicação, criatividade e trabalho em equipe nesta gincana!"</em>
+    <br/><br/>
+    Made with ❤️ · Colégio Satélite · Gincana 2026
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 <span>Colégio Satélite</span> · Site desenvolvido na Gincana Escolar · Todos os direitos reservados
+</footer>
+
+<!-- JAVASCRIPT PREMIUM -->
+<script>
+  /* ── PARTICLES ── */
+  const container = document.getElementById('particles-bg');
+  const colors = ['#00d4ff', '#a855f7', '#22c55e', '#f59e0b', '#ec4899'];
+  for (let i = 0; i < 50; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    const size = Math.random() * 6 + 2;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const left = Math.random() * 100;
+    const duration = Math.random() * 20 + 10;
+    const delay = Math.random() * 20;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      background:${color};
+      left:${left}%;
+      animation-duration:${duration}s;
+      animation-delay:-${delay}s;
+      box-shadow: 0 0 ${size*2}px ${color};
+    `;
+    container.appendChild(p);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── TABS ── */
+  function switchTab(id) {
+    document.querySelectorAll('.code-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  /* ── COPY CODE ── */
+  function copyCode(id) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = event.currentTarget;
+      btn.textContent = '✅ Copiado!';
+      setTimeout(() => btn.textContent = '📋 Copiar', 2000);
+    });
+  }
+
+  /* ── DEMO INTERATIVA ── */
+  function runDemo() {
+    const name = document.getElementById('demo-name').value.trim() || 'Visitante';
+    const out = document.getElementById('demo-output');
+    const msgs = [
+      `👋 Olá, <strong>${name}</strong>! Bem-vindo(a) ao mundo da programação!`,
+      `💡 Curiosidade: existem mais de <strong>700 linguagens de programação</strong> no mundo!`,
+      `🚀 <strong>${name}</strong>, com dedicação, você pode criar o próximo app que vai mudar o mundo!`,
+      `🧠 Sabia que <strong>Steve Jobs</strong> disse que todo cidadão deveria aprender a programar?`,
+      `🎉 Parabéns por dar o primeiro passo, <strong>${name}</strong>! A jornada começa aqui!`
+    ];
+    const random = msgs[Math.floor(Math.random() * msgs.length)];
+    out.style.display = 'block';
+    out.innerHTML = '> ' + random;
+    out.style.animation = 'none';
+    out.offsetHeight;
+    out.style.animation = 'fadeInUp 0.5s ease';
+  }
+
+  document.getElementById('demo-name').addEventListener('keydown', e => {
+    if (e.key === 'Enter') runDemo();
+  });
+
+  /* ── NAVBAR ACTIVE ON SCROLL ── */
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 50
+      ? 'rgba(2,8,23,0.97)'
+      : 'rgba(2,8,23,0.85)';
+  });
+
+  /* ── STATS COUNTER ANIMATION ── */
+  const statObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const h3 = entry.target.querySelector('h3');
+        if (!h3 || h3.dataset.animated) return;
+        h3.dataset.animated = true;
+        const target = h3.textContent;
+        h3.style.opacity = '0';
+        setTimeout(() => {
+          h3.style.transition = 'opacity 0.5s ease';
+          h3.style.opacity = '1';
+        }, 200);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-item').forEach(el => statObserver.observe(el));
+</script>
+</body>
+</html>
